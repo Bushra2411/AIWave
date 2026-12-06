@@ -10,7 +10,7 @@ const Navbar = () => {
 
   return (
     <div className='fixed z-5 w-full backdrop-blur-2xl flex justify-between items-center py-3 px-4 sm:px-20 xl:px-32'>
-        <img src={assets.logo} alt="logo" className='w-50 sm:w-24 cursor-pointer' onClick={()=>
+        <img src={assets.logo} alt="logo" className='w-50 sm:w-40 cursor-pointer' onClick={()=>
           navigate('/')}/>
           {
             user? <UserButton/>

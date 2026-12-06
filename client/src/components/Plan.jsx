@@ -1,4 +1,4 @@
-import React from 'react'
+/*import React from 'react'
 import { PricingTable } from '@clerk/clerk-react'
 
 const Plan = () => {
@@ -15,9 +15,9 @@ const Plan = () => {
   )
 }
 
-export default Plan
+export default Plan*/
 
-/*import React, { useState } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { useAuth, useUser } from "@clerk/clerk-react"; // ✅ useUser added
 
@@ -237,4 +237,4 @@ export default function Plan() {
       )}
     </div>
   );
-}*/
+}
