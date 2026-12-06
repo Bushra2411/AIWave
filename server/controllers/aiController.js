@@ -26,9 +26,10 @@ export const generateArticle = async (req,res)=>{
             return res.json({success:false,message:"Limit reached. upgrade to continue."})
           }
 
-
+          console.log("GENERATE ARTICLE FUNCTION CALLED");
           const response = await AI.chat.completions.create({
-         model: "gemini-2.0-flash",
+            
+          model: "gemini-3.8-flash",
          messages: [
          {
             role: "user",
@@ -71,14 +72,23 @@ export const generateBlogTitle = async (req,res)=>{
           }
 
 
-        const response = await AI.chat.completions.create({
-         model: "gemini-2.0-flash",
-         messages: [{ role: "user",content: prompt,}],
-         temperature:0.7,
-         max_tokens:100,
-     });
+       
 
-     const content=response.choices[0].message.content
+        const response = await AI.chat.completions.create({
+         model: "gemini-3.8-flash",
+         messages: [{ role: "user", content: prompt }],
+         temperature: 0.7,
+         max_tokens: 300,
+         reasoning_effort: "none",
+    });
+
+
+     
+     const content = response.choices?.[0]?.message?.content?.trim();
+
+      if (!content) {
+        throw new Error("Gemini returned empty content. Please try again.");
+      }
      await sql `INSERT INTO creations (user_id,prompt,content,type)
      VALUES (${userId},${prompt},${content},'blog-title')`;
      if(plan!=='premium'){
@@ -357,14 +367,17 @@ export const resumeReview = async (req, res) => {
     const prompt = `Review the following resume and provide constructive feedback on its strengths, weaknesses, and areas for improvement. Resume Content:\n\n${pdfData.text}`;
 
     const response = await AI.chat.completions.create({
-      model: "gemini-2.0-flash",
+      model: "gemini-3.8-flash",
       messages: [{ role: "user", content: prompt }],
       temperature: 0.7,
-      max_tokens: 1000,
+      max_tokens: 3000,
     });
 
-    const content = response.choices[0].message.content;
+    const content = response.choices?.[0]?.message?.content?.trim();
 
+    console.log("Finish reason:", response.choices?.[0]?.finish_reason);
+    console.log("Generated content:", content);
+    
     await sql`
       INSERT INTO creations (user_id, prompt, content, type, publish)
       VALUES (${userId}, 'Review the uploaded resume', ${content}, 'resume-review', false)

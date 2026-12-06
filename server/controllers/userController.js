@@ -18,7 +18,7 @@ export const getAllCreations = async (req, res) => {
   FROM creations
   ORDER BY created_at DESC
 `;
-    console.log("Backend creations:", creations); // 👈 Add this
+    console.log("Backend creations:", creations); //  Add this
     res.json({ success: true, creations });
   } catch (error) {
     console.error("Error fetching creations:", error);
