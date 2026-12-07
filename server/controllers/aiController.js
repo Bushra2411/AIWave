@@ -53,9 +53,19 @@ export const generateArticle = async (req,res)=>{
       res.json({success:true,content})
 
        } catch (error) {
-        console.log(error.message)
-        res.json({success:false,message:error.message})
-       }
+    console.error("GEMINI ERROR DETAILS:", {
+        status: error.status,
+        code: error.code,
+        message: error.message,
+        error: error.error,
+        request_id: error.request_id
+    });
+
+    res.status(error.status || 500).json({
+        success: false,
+        message: error.message
+    });
+}
 }
 
 
